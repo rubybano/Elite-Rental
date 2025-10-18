@@ -1,0 +1,318 @@
+/*
+    BASE STYLES & RESETS
+*/
+:root {
+    --primary-color: #e53935; /* A strong red often used by heavy machinery companies */
+    --secondary-color: #333;
+    --background-color: #f4f4f4;
+    --text-color: #1a1a1a;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/*
+    HEADER & NAVIGATION
+*/
+.main-header {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.main-nav a {
+    color: var(--white);
+    margin-left: 20px;
+    padding: 0.5rem 0;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: none; /* Hidden on desktop */
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* CTA Button Styles */
+.cta-button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+.primary-cta {
+    background-color: var(--primary-color);
+    color: var(--white) !important;
+}
+
+.primary-cta:hover {
+    background-color: #c62828;
+}
+
+.small-cta {
+    background-color: var(--secondary-color);
+    color: var(--white) !important;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+}
+
+.small-cta:hover {
+    background-color: #555;
+}
+
+/*
+    HERO SECTION
+*/
+.hero-section {
+    background: url('https://via.placeholder.com/1200x500?text=Equipment+Rental+Hero+Image') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    /* Dark overlay for better text readability */
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/*
+    EQUIPMENT SECTION (Main Content)
+*/
+.equipment-section {
+    padding: 40px 5%;
+    text-align: center;
+    background-color: var(--background-color);
+}
+
+.equipment-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+}
+
+.equipment-grid {
+    display: grid;
+    /* Create three equal columns on desktop */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.equipment-card {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.equipment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+    background-color: var(--background-color);
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    color: var(--secondary-color);
+    font-style: italic;
+}
+
+.equipment-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.equipment-card p {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+/*
+    CONTACT SECTION
+*/
+.contact-section {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.contact-section h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.contact-section p {
+    margin-bottom: 25px;
+}
+
+/*
+    FOOTER
+*/
+.main-footer {
+    background: #222;
+    color: #ccc;
+    padding: 20px 5%;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.social-links a {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+
+/*
+    RESPONSIVENESS (Media Queries)
+*/
+@media (max-width: 768px) {
+    /* Mobile-first Navigation */
+    .main-nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px; /* Below the header */
+        left: 0;
+        background: var(--secondary-color);
+        box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2);
+        padding-bottom: 10px;
+        z-index: 10;
+    }
+
+    .main-nav.active {
+        display: flex;
+    }
+
+    .main-nav a {
+        margin: 0;
+        padding: 10px 20px;
+        border-bottom: 1px solid #444;
+    }
+
+    .main-nav .cta-button {
+        margin: 10px 20px 0 20px;
+        text-align: center;
+    }
+
+    .menu-toggle {
+        display: block; /* Show menu icon on mobile */
+    }
+
+    /* Hero Section adjustments */
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    /* Footer adjustments */
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .footer-content p {
+        margin-bottom: 10px;
+    }
+
+    .social-links {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        height: 50vh;
+    }
+    
+    .hero-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .equipment-grid {
+        /* On very small screens, ensure cards take full width */
+        grid-template-columns: 1fr;
+    }
+}
